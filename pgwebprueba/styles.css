@@ -6,7 +6,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Segoe UI', sans-serif;
-}
+}s
 
 body {
   background: #fff8f0;
@@ -14,20 +14,152 @@ body {
 }
 
 /* ============================================
-   HEADER
+   🔧 HEADER — VARIABLES DE POSICIÓN
+   ============================================
+   Aquí controlas TODO: logo, nombre y redes.
+   Cambia los valores y guarda para ver el
+   resultado en vivo con Live Server.
+============================================ */
+:root {
+  /* ---------- 📍 POSICIÓN DEL LOGO ---------- */
+  --logo-pos: absolute;       /* absolute = flotante | static = en el flujo */
+  --logo-left: 30px;          /* 👈 distancia desde la IZQUIERDA */
+  --logo-right: auto;         /* 👈 distancia desde la DERECHA (auto = no usar) */
+  --logo-top: 50%;            /* 👈 distancia desde ARRIBA */
+  --logo-bottom: auto;        /* 👈 distancia desde ABAJO (auto = no usar) */
+  --logo-translate-y: -50%;   /* 👈 -50% centra vertical; 0 = sin centrar */
+  --logo-tamano: 110px;       /* 👈 ancho y alto del logo */
+
+  /* ---------- 📍 POSICIÓN DEL NOMBRE ---------- */
+  --texto-margin-top: 0px;    /* 👈 margen arriba del nombre */
+  --texto-margin-bottom: 0px; /* 👈 margen abajo del nombre */
+  --texto-margin-left: 0px;   /* 👈 margen a la izquierda del nombre */
+  --texto-margin-right: 0px;  /* 👈 margen a la derecha del nombre */
+  --texto-padding-left: 150px;   /* 👈 espacio reservado para el logo */
+  --texto-padding-right: 280px;  /* 👈 espacio reservado para las redes */
+
+  /* ---------- 📍 POSICIÓN DE LAS REDES ---------- */
+  --redes-right: 120px;       /* 👈 distancia desde la DERECHA */
+  --redes-left: auto;         /* 👈 distancia desde la IZQUIERDA (auto = no usar) */
+  --redes-top: 70px;          /* 👈 distancia desde ARRIBA */
+  --redes-bottom: auto;       /* 👈 distancia desde ABAJO (auto = no usar) */
+
+  /* ---------- 🎨 TAMAÑO DE LOS ICONOS ---------- */
+  --icono-tamano: 48px;
+  --icono-fuente: 1.4rem;
+  --icono-gap: 12px;
+}
+
+/* ============================================
+   📦 HEADER BASE
 ============================================ */
 header {
   background: linear-gradient(135deg, #ff8fa3, #ffb3c6);
   color: white;
   text-align: center;
-  padding: 40px 20px;
+  padding: 45px 30px 30px;
   position: relative;
 }
 
-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+.header-contenido {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
 }
+
+/* ============================================
+   🖼️ LOGO — POSICIÓN MANIPULABLE
+============================================ */
+.logo {
+  position: var(--logo-pos);
+  left: var(--logo-left);
+  right: var(--logo-right);
+  top: var(--logo-top);
+  bottom: var(--logo-bottom);
+  transform: translateY(var(--logo-translate-y));
+  width: var(--logo-tamano);
+  height: var(--logo-tamano);
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.logo:hover {
+  transform: translateY(var(--logo-translate-y)) scale(1.06) rotate(-3deg);
+}
+
+/* ============================================
+   📝 NOMBRE DE LA TIENDA — POSICIÓN MANIPULABLE
+============================================ */
+.header-texto {
+  margin-top: var(--texto-margin-top);
+  margin-bottom: var(--texto-margin-bottom);
+  margin-left: var(--texto-margin-left);
+  margin-right: var(--texto-margin-right);
+  padding-left: var(--texto-padding-left);
+  padding-right: var(--texto-padding-right);
+  text-align: center;
+  min-width: 0;
+}
+
+.header-texto h1 {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  line-height: 1.1;
+}
+
+.header-texto p {
+  font-size: 1.15rem;
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+/* ============================================
+   📱 REDES SOCIALES — POSICIÓN MANIPULABLE
+============================================ */
+.redes-header {
+  position: absolute;
+  right: var(--redes-right);
+  left: var(--redes-left);
+  top: var(--redes-top);
+  bottom: var(--redes-bottom);
+  display: flex;
+  gap: var(--icono-gap);
+  z-index: 2;
+}
+
+.redes-header a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icono-tamano);
+  height: var(--icono-tamano);
+  background: white;
+  color: #d6336c;
+  border-radius: 50%;
+  font-size: var(--icono-fuente);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.redes-header a:hover {
+  transform: translateY(-4px) scale(1.1);
+  color: white;
+}
+
+.redes-header a:nth-child(1):hover { background: #1877f2; }
+.redes-header a:nth-child(2):hover { background: #e4405f; }
+.redes-header a:nth-child(3):hover { background: #000000; }
+.redes-header a:nth-child(4):hover { background: #25d366; }
 
 /* ============================================
    BOTÓN CARRITO EN HEADER
@@ -46,6 +178,7 @@ header h1 {
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transition: 0.3s;
+  z-index: 3;
 }
 
 .btn-carrito:hover {
@@ -130,12 +263,11 @@ header h1 {
   display: none;
 }
 
-/* 👇 MODIFICADO: 4 PRODUCTOS POR FILA EN PANTALLAS GRANDES 👇 */
 .galeria {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 25px;
-  max-width: 1300px; /* Más ancho para abarcar 4 */
+  max-width: 1300px;
   margin: 0 auto;
 }
 
@@ -474,7 +606,6 @@ footer {
   font-size: 1rem;
 }
 
-/* 👇 MODIFICADO: ANCHO DEL CARRUSEL PARA 4 TARJETAS 👇 */
 .carrusel-wrapper {
   position: relative;
   max-width: 1300px;
@@ -498,9 +629,8 @@ footer {
   display: none;
 }
 
-/* 👇 MODIFICADO: 4 TARJETAS EN PROMOCIONES 👇 */
 .promo-card {
-  flex: 0 0 calc(25% - 22.5px); /* 25% para 4 tarjetas, restando el gap */
+  flex: 0 0 calc(25% - 22.5px);
   scroll-snap-align: start;
   background: white;
   border-radius: 15px;
@@ -604,7 +734,6 @@ footer {
   margin-bottom: 0;
 }
 
-/* Botones del Carrusel */
 .carrusel-btn {
   background: #d6336c;
   color: white;
@@ -1059,14 +1188,49 @@ footer {
 }
 
 /* ============================================
-   RESPONSIVE GENERAL (MÓVILES Y TABLETS)
+   📱 RESPONSIVE — TABLET (max 900px)
 ============================================ */
 @media (max-width: 900px) {
   .promo-card {
-    flex: 0 0 calc(50% - 15px); /* 2 tarjetas en Tablet */
+    flex: 0 0 calc(50% - 15px);
   }
+
+  .header-texto {
+    --texto-padding-left: 110px;
+    --texto-padding-right: 220px;
+    padding-left: var(--texto-padding-left);
+    padding-right: var(--texto-padding-right);
+  }
+
+  .redes-header {
+    --redes-top: 30px;
+    --redes-right: 20px;
+  }
+
+  .redes-header a {
+    --icono-tamano: 42px;
+    --icono-fuente: 1.2rem;
+    width: var(--icono-tamano);
+    height: var(--icono-tamano);
+    font-size: var(--icono-fuente);
+  }
+
+  .logo {
+    --logo-tamano: 90px;
+    width: var(--logo-tamano);
+    height: var(--logo-tamano);
+  }
+
+  .header-texto h1 { font-size: 2rem; }
+  .header-texto p { font-size: 1rem; }
 }
 
+/* ============================================
+   📱 RESPONSIVE — CELULAR (max 700px)
+   ============================================
+   En celular el logo va arriba, el texto
+   centrado y las redes debajo. Todo apilado.
+============================================ */
 @media (max-width: 700px) {
   .modal-grid {
     grid-template-columns: 1fr;
@@ -1076,17 +1240,72 @@ footer {
   .modal-contenido { padding: 20px; max-height: 95vh; }
   .modal-info h2 { font-size: 1.4rem; }
   .modal-precio { font-size: 1.3rem; }
+
+  header { padding: 35px 20px 25px; }
+
+  .header-contenido {
+    flex-direction: column;
+    min-height: auto;
+    gap: 15px;
+  }
+
+  /* Logo vuelve al flujo normal y se centra */
+  .logo {
+    --logo-pos: static;
+    --logo-left: auto;
+    --logo-right: auto;
+    --logo-top: auto;
+    --logo-bottom: auto;
+    --logo-translate-y: 0;
+    --logo-tamano: 90px;
+    position: var(--logo-pos);
+    transform: none;
+    margin: 0 auto;
+    width: var(--logo-tamano);
+    height: var(--logo-tamano);
+  }
+
+  .logo:hover { transform: scale(1.06) rotate(-3deg); }
+
+  /* Texto sin padding lateral */
+  .header-texto {
+    --texto-padding-left: 20px;
+    --texto-padding-right: 20px;
+    padding-left: var(--texto-padding-left);
+    padding-right: var(--texto-padding-right);
+  }
+
+  .header-texto h1 { font-size: 2rem; }
+  .header-texto p { font-size: 1rem; }
+
+  /* Redes debajo del texto, centradas */
+  .redes-header {
+    position: static;
+    justify-content: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .redes-header a {
+    --icono-tamano: 38px;
+    --icono-fuente: 1rem;
+    width: var(--icono-tamano);
+    height: var(--icono-tamano);
+    font-size: var(--icono-fuente);
+  }
 }
 
+/* ============================================
+   📱 RESPONSIVE — MÓVIL PEQUEÑO (max 600px)
+============================================ */
 @media (max-width: 600px) {
-  /* Navbar y Categorías */
   .navbar-categorias { padding: 12px 10px; }
   .nav-cat { padding: 10px 24px; font-size: 0.9rem; }
   .dropdown-menu { min-width: 220px; }
 
-  /* Promociones */
   .promociones h2 { font-size: 1.5rem; }
-  .promo-card { flex: 0 0 100%; /* 1 tarjeta en Celular */ }
+  .promo-card { flex: 0 0 100%; }
   .promo-imagen img { height: 180px; }
   .carrusel-btn {
     width: 35px;
@@ -1096,7 +1315,6 @@ footer {
   .carrusel-btn.prev { left: -10px; }
   .carrusel-btn.next { right: -10px; }
 
-  /* Decoración Navideña */
   .banner-navidad {
     font-size: 0.8rem;
     padding: 10px 12px;
@@ -1106,24 +1324,6 @@ footer {
   .guirnalda { gap: 10px; }
   .luz { width: 9px; height: 9px; }
 
-  /* Header y Carrito (Opción 3 - Recomendada) */
-  header {
-    padding: 20px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    text-align: left;
-  }
-  header h1 {
-    font-size: 1.4rem;
-    margin: 0;
-    flex: 1;
-    text-align: left;
-    line-height: 1.2;
-  }
-  header p { display: none; }
-  
   .btn-carrito {
     position: static;
     width: 44px;
@@ -1140,108 +1340,11 @@ footer {
 }
 
 @media (max-width: 480px) {
-  /* Panel del carrito oculto al 100% */
   .panel-carrito {
     width: 100%;
     right: -100%;
   }
   .panel-carrito.abierto {
     right: 0;
-  }
-}
-
-
-
-/* ============================================
-   HEADER: LOGO A LA IZQUIERDA + NOMBRE CENTRADO
-============================================ */
-header {
-  position: relative;
-  padding: 45px 30px 30px;     /* 👈 espacio arriba para la guirnalda */
-  text-align: center;
-}
-
-.header-contenido {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 110px;
-}
-
-/* Logo a la izquierda */
-.logo {
-  position: absolute;
-  left: 30px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 110px;
-  height: 110px;
-  object-fit: contain;
-  background: white;
-  border-radius: 50%;
-  padding: 8px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
-  z-index: 2;
-}
-
-.logo:hover {
-  transform: translateY(-50%) scale(1.06) rotate(-3deg);
-}
-
-/* Texto centrado */
-.header-texto {
-  text-align: center;
-  padding: 0 140px;           /* 👈 deja espacio al logo (izq) y carrito (der) */
-}
-
-.header-texto h1 {
-  font-size: 3rem;
-  margin-bottom: 8px;
-  letter-spacing: 1.5px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  line-height: 1.1;
-}
-
-.header-texto p {
-  font-size: 1.15rem;
-  opacity: 0.95;
-  font-weight: 400;
-}
-
-/* Responsive: en celular todo se centra y el logo va arriba */
-@media (max-width: 700px) {
-  header {
-    padding: 35px 20px 25px;
-  }
-
-  .header-contenido {
-    flex-direction: column;
-    min-height: auto;
-  }
-
-  .logo {
-    position: static;
-    transform: none;
-    margin-bottom: 15px;
-    width: 90px;
-    height: 90px;
-  }
-
-  .logo:hover {
-    transform: scale(1.06) rotate(-3deg);
-  }
-
-  .header-texto {
-    padding: 0;
-  }
-
-  .header-texto h1 {
-    font-size: 2rem;
-  }
-
-  .header-texto p {
-    font-size: 1rem;
   }
 }
