@@ -1348,3 +1348,167 @@ footer {
     right: 0;
   }
 }
+
+
+/* ============================================
+   🎁 SECCIÓN DE SORTEOS
+============================================ */
+.sorteos {
+  padding: 50px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff0f4, #ffe4ec);
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* 👈 centra horizontalmente todo */
+}
+
+.sorteos h2 {
+  color: #d6336c;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.subtitulo-sorteo {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* ============================================
+   🎁 TARJETA DEL SORTEO (TAMAÑO CONTROLADO)
+============================================ */
+.sorteo-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(214, 51, 108, 0.15);
+  width: 100%;
+  max-width: 500px;         /* 👈 ancho máximo (ajusta a tu gusto) */
+  margin: 0 auto;           /* 👈 centra la tarjeta */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 3px solid transparent;
+}
+
+.sorteo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(214, 51, 108, 0.3);
+  border-color: #ff8fa3;
+}
+
+.sorteo-imagen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff0f4;
+}
+
+.sorteo-imagen img {
+  width: 100%;
+  height: auto;             /* 👈 se adapta a la proporción real de la imagen */
+  max-height: 280px;        /* 👈 altura máxima controlada */
+  object-fit: contain;      /* 👈 muestra la imagen completa, sin recortar */
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.sorteo-card:hover .sorteo-imagen img {
+  transform: scale(1.04);
+}
+
+.etiqueta-sorteo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #ffd43b, #f59f00);
+  color: #333;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  letter-spacing: 1px;
+  animation: pulso-sorteo 1.5s infinite;
+}
+
+@keyframes pulso-sorteo {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.sorteo-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.sorteo-info h3 {
+  color: #d6336c;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.sorteo-info p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.sorteo-fecha {
+  color: #999 !important;
+  font-size: 0.8rem !important;
+  margin-bottom: 12px !important;
+}
+
+.btn-sorteo {
+  background: linear-gradient(135deg, #d6336c, #b02a5b);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-sorteo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(214, 51, 108, 0.4);
+}
+
+.modal-btn-sorteo {
+  display: inline-flex;
+  margin-top: 10px;
+}
+
+.sorteo-fecha-modal {
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+/* ============================================
+   📱 RESPONSIVE
+============================================ */
+@media (max-width: 600px) {
+  .sorteos h2 { font-size: 1.5rem; }
+
+  .sorteo-card {
+    max-width: 100%;        /* 👈 ocupa el ancho en celular */
+  }
+
+  .sorteo-imagen img {
+    max-height: 200px;      /* 👈 altura menor en celular */
+  }
+
+  .sorteo-info h3 { font-size: 1.1rem; }
+  .sorteo-info { padding: 15px; }
+}
