@@ -136,7 +136,33 @@
     </div>
   </nav>
 
+  <!-- ============================================
+       SECCIÓN DE SORTEOS
+  ============================================ -->
+  <section class="sorteos">
+    <h2>🎁 ¡Sorteos Engreiditos!</h2>
+    <p class="subtitulo-sorteo">Participa y gana increíbles premios para tu engreíd@</p>
 
+    <div class="sorteo-card" onclick="abrirModalSorteo(this)"
+         data-img="img/sorteo1.jpeg"
+         data-titulo="Sorteo de Navidad 🎄"
+         data-desc="🎄✨ ¡La magia de la Navidad llegó a Tienda Engreiditos! ✨🎄Queremos celebrar con ustedes y por eso tenemos un SORTEO NAVIDEÑO increíble. "
+         data-fecha="Sorteo válido hasta el 24 de diciembre de 2026"
+         data-premio="">
+      <div class="sorteo-imagen">
+        <img src="img/sorteo1.jpeg" alt="Sorteo de Navidad">
+        <span class="etiqueta-sorteo">¡PARTICIPA!</span>
+      </div>
+      <div class="sorteo-info">
+        <h3>Sorteo de Navidad 🎄</h3>
+        <p>Participas automaticamete</p>
+        <p class="sorteo-fecha"><i class="fas fa-calendar-alt"></i> Hasta el 24 de diciembre</p>
+        <button class="btn-sorteo">
+          <i class="fas fa-gift"></i> Ver bases del sorteo
+        </button>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================
        SECCIÓN DE PROMOCIONES (CON PRODUCTOS REALES)
@@ -156,7 +182,73 @@
       <!-- Galería de Promociones -->
       <div class="galeria-promos" id="carrusel-promos">
 
-        <!-- PROMO 1 -->
+        <!-- PROMO  -->
+         <div class="promo-card producto" onclick="abrirModal(this)"
+           data-id="promo6" data-nombre="PIJAMA POLO Y SHORT TALLA 2 Y 4" data-precio="20"
+           data-img="img/PIJAMA1-2.jpeg"
+          data-imgs="img/PIJAMA1-2.jpeg|img/PIJAMA1-1.jpeg|img/PIJAMA1.jpeg"
+           data-desc="Conjunto de pijama infantil de dos piezas (polo de manga corta y short) confeccionado en color blanco. El diseño es tierno y colorido, pensado para un niño o niña pequeño. La prenda se ve fresca y ligera, ideal para dormir en climas cálidos o temporadas de primavera/verano.."
+           data-carac="Consta de una camiseta tipo polo (manga corta) y un short a juego.|Material 100% Algodón Pima|Costuras suaves y refuerzos en cuello y puños, propios de una prenda de calidad premium como el Pima">
+         <div class="promo-imagen">
+           <img src="img/PIJAMA1-2.jpeg" alt="Correa retráctil">
+            <span class="etiqueta-descuento nuevo">NUEVO</span>
+          </div>
+          <div class="promo-info">
+            <h3>PIJAMA POLO Y SHORT TALLA 2 Y 4 </h3>
+            <p class="promo-precio">S/ 20.00</p>
+            <p>Hermosos modelitos</p>
+            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
+              <i class="fas fa-cart-plus"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+        <!-- PROMO 3 -->
+         <div class="promo-card producto" onclick="abrirModal(this)"
+             data-id="promo3" data-nombre="BODYS NAVIDEÑOS TALLA 2" data-precio="15"
+             data-img="img/BODYNAVIDEÑO.jpeg"
+             data-imgs="img/BODYNAVIDEÑO.jpeg|img/BODYNAVIDEÑO1.jpeg|img/BODYNAVIDEÑO2.jpeg"
+             data-desc="Celebra la primera Navidad de tu bebé con nuestros adorables bodys navideños en talla 2, diseñados especialmente para recién nacidos y bebés de 0 a 6 meses. Confeccionados en algodón suave y transpirable que cuida la piel sensible del bebé."
+             data-carac="✨ 100% algodón Pima.|🌸 Material antialérgico">
+          <div class="promo-imagen">
+            <img src="img/BODYNAVIDEÑO.jpeg" alt="Mochila Anticaidas">
+            <span class="etiqueta-descuento nuevo">NUEVO</span>
+          </div>
+          <div class="promo-info">
+            <h3>BODYS NAVIDEÑOS TALLA 2</h3>
+            <p class="promo-precio">S/ 15.00</p>
+            <p>Hermosos modelitos para esta Navidad. 🎅🏻👶🏻</p>
+            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
+              <i class="fas fa-cart-plus"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+       
+        <!-- PROMO 4 -->      
+        <div class="promo-card producto" onclick="abrirModal(this)"
+             data-id="promo5" data-nombre="OREJERA AISLANTES DE RUIDO PARA BEBES" data-precio="35"
+             data-img="img/OREJERA1.JPG"
+             data-imgs="img/OREJERA1.JPG|img/OREJERA1-1.JPG|img/OREJERA1-2.JPG|img/OREJERA1-3.JPG"
+             data-desc="🎀 Disponible para niña y niño."
+             data-carac="Estas orejeras son perfectas para proteger los oidos de nuestros bebes de los pirotecnicos de esta navidad">
+          <div class="promo-imagen">
+            <img src="img/OREJERA1.JPG" alt="Súper Pack">
+            <span class="etiqueta-descuento nuevo">NUEVO</span>
+          </div>
+          <div class="promo-info">
+            <h3>OREJERA AISLANTES DE RUIDO PARA BEBES</h3>
+            <p class="promo-precio">S/ 35.00</p>
+            <p>Cuidemos sus oidos esta navidad🎄 </p>
+            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
+              <i class="fas fa-cart-plus"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+        
+
+          <!-- PROMO 1 -->
         <div class="promo-card producto" onclick="abrirModal(this)"
              data-id="promo2" data-nombre="🎄❤️ ¡CONJUNTOS NAVIDEÑOS PREMIUM TALLA 2! ❤️🎄" data-precio="35"
              data-img="img/NAVIDEÑO2-1.jpeg"
@@ -199,48 +291,7 @@
           </div>
         </div>
 
-        <!-- PROMO 3 -->
-         <div class="promo-card producto" onclick="abrirModal(this)"
-             data-id="promo3" data-nombre="BODYS NAVIDEÑOS TALLA 2" data-precio="15"
-             data-img="img/BODYNAVIDEÑO.jpeg"
-             data-imgs="img/BODYNAVIDEÑO.jpeg|img/BODYNAVIDEÑO1.jpeg|img/BODYNAVIDEÑO2.jpeg"
-             data-desc="Celebra la primera Navidad de tu bebé con nuestros adorables bodys navideños en talla 2, diseñados especialmente para recién nacidos y bebés de 0 a 6 meses. Confeccionados en algodón suave y transpirable que cuida la piel sensible del bebé."
-             data-carac="✨ 100% algodón Pima.|🌸 Material antialérgico">
-          <div class="promo-imagen">
-            <img src="img/BODYNAVIDEÑO.jpeg" alt="Mochila Anticaidas">
-            <span class="etiqueta-descuento nuevo">NUEVO</span>
-          </div>
-          <div class="promo-info">
-            <h3>BODYS NAVIDEÑOS TALLA 2</h3>
-            <p class="promo-precio">S/ 15.00</p>
-            <p>Hermosos modelitos para esta Navidad. 🎅🏻👶🏻</p>
-            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
-              <i class="fas fa-cart-plus"></i> Agregar
-            </button>
-          </div>
-        </div>
-
-       
-        <!-- PROMO 4 -->      
-        <div class="promo-card producto" onclick="abrirModal(this)"
-             data-id="promo5" data-nombre="SÚPER PACK para tu engreíd@" data-precio="60"
-             data-img="img/PACK1.jpeg"
-             data-desc="🎀 Disponible para niña y niño."
-             data-carac="Pañalera|Ajuar Algodón Yersey|Roponcito Micropolar|Toalla felpa|Colcha plush|Babita Pima|Medias algodón">
-          <div class="promo-imagen">
-            <img src="img/PACK1.jpeg" alt="Súper Pack">
-            <span class="etiqueta-descuento nuevo">PROMOCION</span>
-          </div>
-          <div class="promo-info">
-            <h3>SÚPER PACK para tu engreíd@</h3>
-            <p class="promo-precio">S/ 60.00</p>
-            <p>Puedes escoger los colores de tu preferencia!</p>
-            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
-              <i class="fas fa-cart-plus"></i> Agregar
-            </button>
-          </div>
-        </div>
-
+        
 
 
       </div> <!-- Cierre de galeria-promos -->
@@ -1377,6 +1428,38 @@
   <!-- ❄️ COPOS DE NIEVE -->
 <div class="nieve" id="nieve"></div>
 
+  <!-- ============================================
+       MODAL DE SORTEO
+  ============================================ -->
+  <div id="modal-sorteo" class="modal-producto">
+    <div class="modal-contenido">
+      <button class="modal-cerrar" onclick="cerrarModalSorteo()">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-imagen">
+          <img id="sorteo-img" src="" alt="Sorteo">
+        </div>
+
+        <div class="modal-info">
+          <h2 id="sorteo-titulo">Título del sorteo</h2>
+          <p class="modal-precio" id="sorteo-premio">Premio</p>
+          <p class="modal-desc" id="sorteo-desc">Descripción...</p>
+
+          <h3>Bases del sorteo</h3>
+          <ul class="modal-carac" id="sorteo-bases">
+            <!-- Se llenan con JavaScript -->
+          </ul>
+
+          <p class="sorteo-fecha-modal" id="sorteo-fecha"></p>
+
+          <a href="https://www.tiktok.com/@tienda.engreiditos?_r=1&_t=ZS-9AyqAEnrr4X" target="_blank" class="btn-sorteo modal-btn-sorteo">
+            <i class="fab fa-tiktok"></i> Participar en Tik Tok
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
   
 </body>
 </html>
+
