@@ -361,3 +361,51 @@ function moverCarrusel(direccion) {
     behavior: 'smooth'
   });
 }
+
+
+// ============================================
+// MODAL DE SORTEOS
+// ============================================
+function abrirModalSorteo(elemento) {
+  const modal = document.getElementById('modal-sorteo');
+
+  document.getElementById('sorteo-img').src = elemento.dataset.img;
+  document.getElementById('sorteo-titulo').textContent = elemento.dataset.titulo;
+  document.getElementById('sorteo-premio').textContent = '🎁 ' + elemento.dataset.premio;
+  document.getElementById('sorteo-desc').textContent = elemento.dataset.desc;
+  document.getElementById('sorteo-fecha').textContent = elemento.dataset.fecha;
+
+  // Bases del sorteo (se pueden personalizar)
+  const bases = [
+    
+    'Síguenos en nuestras redes.',
+    'Realiza tu compra y listo.'
+    
+  ];
+
+  const lista = document.getElementById('sorteo-bases');
+  lista.innerHTML = '';
+  bases.forEach(b => {
+    const li = document.createElement('li');
+    li.innerHTML = `<i class="fas fa-check"></i> ${b}`;
+    lista.appendChild(li);
+  });
+
+  modal.classList.add('activo');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarModalSorteo() {
+  document.getElementById('modal-sorteo').classList.remove('activo');
+  document.body.style.overflow = '';
+}
+
+// Cerrar al hacer clic fuera
+document.getElementById('modal-sorteo').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-sorteo') cerrarModalSorteo();
+});
+
+// Cerrar con ESC
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') cerrarModalSorteo();
+});
