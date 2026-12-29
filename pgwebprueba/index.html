@@ -138,10 +138,13 @@
     </div>
   </nav>
 
-  <!-- ============================================
-       SECCIÓN DE SORTEOS
+ <!-- ============================================
+       SECCIÓN DE SORTEOS (OCULTA TEMPORALMENTE)
+       👇 Para activarla, borra los comentarios
+       que envuelven el <section> y el modal-sorteo
   ============================================ -->
-  <section class="sorteos">
+   <!--
+  <section class="sorteos ">
     <h2>🎁 ¡Sorteos Engreiditos!</h2>
     <p class="subtitulo-sorteo">Participa y gana increíbles premios para tu engreíd@</p>
 
@@ -165,6 +168,11 @@
       </div>
     </div>
   </section>
+   -->
+
+
+
+
 
   <!-- ============================================
        SECCIÓN DE PROMOCIONES (CON PRODUCTOS REALES)
@@ -184,15 +192,38 @@
       <!-- Galería de Promociones -->
       <div class="galeria-promos" id="carrusel-promos">
 
+
         <!-- PROMO  -->
          <div class="promo-card producto" onclick="abrirModal(this)"
-            data-id="K50" data-nombre="CONJUNTO TIRANTE Y POLO TALLA 2 data-precio="45"
-           data-img="img/CONJUNTOTIRANTE.jpeg"
-           data-imgs="img/CONJUNTOTIRANTE.jpeg|img/CONJUNTOTIRANTE1.jpeg"
+            data-id="Kp" data-nombre="BODY MODELO DE AÑO NUEVO TALLA 2 Y 4" data-precio="15"
+           data-img="img/BODYAÑONUEVO1-1.jpeg"
+           data-imgs="img/BODYAÑONUEVO1-1.jpeg|img/BODYAÑONUEVO1-2.jpeg"
+           data-desc=""
+           data-carac="Algodón suave y transpirable">
+         <div class="promo-imagen">
+           <img src="img/BODYAÑONUEVO1-1.jpeg" alt="Correa retráctil">
+            <span class="etiqueta-descuento nuevo">NUEVO</span>
+          </div>
+          <div class="promo-info">
+            <h3>BODY MODELO DE AÑO NUEVO TALLA 2 Y 4</h3>
+            <p class="promo-precio">S/ 15.00</p>
+            <p>Hermosos modelitos</p>
+            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
+              <i class="fas fa-cart-plus"></i> Agregar
+            </button>
+          </div>
+        </div>   
+
+
+        <!-- PROMO  -->
+         <div class="promo-card producto" onclick="abrirModal(this)"
+            data-id="K50" data-nombre="CONJUNTO TIRANTE Y POLO TALLA 2" data-precio="45"
+           data-img="img/CONJUNTOTIRANTE1.jpeg"
+           data-imgs="img/CONJUNTOTIRANTE1.jpeg|img/CONJUNTOTIRANTE.jpeg"
            data-desc="Viste a tu pequeño con el encanto y la elegancia de nuestro conjunto de polo con tirantes, un modelo tierno y versátil ideal para ocasiones especiales, fotos familiares o reuniones. La parte superior es un polo de manga corta en color blanco con un delicado estampado de ositos y pequeños detalles, que se complementa con un moño de pajarita a juego y tirantes ajustables con broches que le dan un toque clásico y distinguido."
            data-carac="Polo de algodón suave y transpirable, con estampado de ositos.|Short con cintura elástica y botones decorativos para un ajuste cómodo.">
          <div class="promo-imagen">
-           <img src="img/CONJUNTOTIRANTE.jpeg" alt="Correa retráctil">
+           <img src="img/CONJUNTOTIRANTE1.jpeg" alt="Correa retráctil">
             <span class="etiqueta-descuento nuevo">NUEVO</span>
           </div>
           <div class="promo-info">
@@ -203,76 +234,49 @@
               <i class="fas fa-cart-plus"></i> Agregar
             </button>
           </div>
-        </div>
-
-
-        <!-- PROMO 3 -->
+        </div>     
+       
+        <!-- PROMO  -->
          <div class="promo-card producto" onclick="abrirModal(this)"
-             data-id="promo2" data-nombre="BODYS NAVIDEÑOS TALLA 2" data-precio="15"
-             data-img="img/BODYNAVIDEÑO.jpeg"
-             data-imgs="img/BODYNAVIDEÑO.jpeg|img/BODYNAVIDEÑO1.jpeg|img/BODYNAVIDEÑO2.jpeg"
-             data-desc="Celebra la primera Navidad de tu bebé con nuestros adorables bodys navideños en talla 2, diseñados especialmente para recién nacidos y bebés de 0 a 6 meses. Confeccionados en algodón suave y transpirable que cuida la piel sensible del bebé."
-             data-carac="✨ 100% algodón Pima.|🌸 Material antialérgico">
-          <div class="promo-imagen">
-            <img src="img/BODYNAVIDEÑO.jpeg" alt="Mochila Anticaidas">
+            data-id="PACK1" data-nombre="PACK RECIEN NACIDO BASICO"  data-precio="60"
+           data-img="img/PACK1.jpeg"
+           data-desc=""
+           data-carac="">
+         <div class="promo-imagen">
+           <img src="img/PACK1.jpeg" alt="Correa retráctil">
             <span class="etiqueta-descuento nuevo">NUEVO</span>
           </div>
           <div class="promo-info">
-            <h3>BODYS NAVIDEÑOS TALLA 2</h3>
-            <p class="promo-precio">S/ 15.00</p>
-            <p>Hermosos modelitos para esta Navidad. 🎅🏻👶🏻</p>
+            <h3>PACK RECIEN NACIDO BASICO</h3>
+            <p class="promo-precio">S/ 60.00</p>
+            <p>Hermosos modelitos</p>
             <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
               <i class="fas fa-cart-plus"></i> Agregar
             </button>
           </div>
-        </div>
-
-
-          <!-- PROMO 1 -->
-        <div class="promo-card producto" onclick="abrirModal(this)"
-             data-id="promo4" data-nombre="🎄❤️ ¡CONJUNTOS NAVIDEÑOS PREMIUM TALLA 2! ❤️🎄" data-precio="35"
-             data-img="img/NAVIDEÑO2-1.jpeg"
-             data-imgs="img/NAVIDEÑO2-1.jpeg|img/NAVIDEÑO2-2.jpeg"
-             data-desc="¡Hermosos modelitos para que tu bebé luzca precioso esta Navidad. 🎅🏻👶🏻"
-             data-carac="✨ 100% algodón Pima.|🌸 Material antialérgico, suave y delicado con la piel de tu bebé.">
-          <div class="promo-imagen">
-            <img src="img/NAVIDEÑO2-1.jpeg" alt="Ajuar Navideño">
-            <span class="etiqueta-descuento nuevo">NUEVO</span>
-          </div>
-          <div class="promo-info">
-            <h3>¡CONJUNTOS NAVIDEÑOS PREMIUM TALLA 2! 🎄❤️ </h3>
-            <p class="promo-precio">S/ 35.00</p>
-            <p>Hermosos modelitos para esta Navidad. 🎅🏻👶🏻</p>
-            <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
-              <i class="fas fa-cart-plus"></i> Agregar
-            </button>
-          </div>
-        </div>
-
+        </div>  
         
-        <!-- PROMO 2 (Corregido: se agregó la clase promo-card) -->
-        <div class="promo-card producto" onclick="abrirModal(this)"
-             data-id="promo5" data-nombre="🎄❤️ ¡AJUARES NAVIDEÑOS PARA TU ENGREÍD@! ❤️🎄" data-precio="14"
-             data-img="img/NAVIDEÑO1.jpeg"
-             data-imgs="img/NAVIDEÑO1.jpeg|img/NAVIDEÑO2.jpeg|img/NAVIDEÑO3.jpeg|img/NAVIDEÑO4.jpeg|img/NAVIDEÑO5.jpeg|img/NAVIDEÑO6.jpeg"
-             data-desc="¡Hermosos modelitos para que tu bebé luzca precioso esta Navidad. 🎅🏻👶🏻"
-             data-carac="✨ 100% algodón Pima.|🌸 Material antialérgico, suave y delicado con la piel de tu bebé.|💕 Tallita de 0 a 4 meses.">
-          <div class="promo-imagen">
-            <img src="img/NAVIDEÑO1.jpeg" alt="Ajuar Navideño">
+         <!-- PROMO  -->
+         <div class="promo-card producto" onclick="abrirModal(this)"
+            data-id="PACK2" data-nombre="MOCHILA ANTICAIDA + CASCO ANTIGOLPES"  data-precio="45"
+           data-img="img/PACK2.jpeg"
+           data-desc=""
+           data-carac="">
+         <div class="promo-imagen">
+           <img src="img/PACK2.jpeg" alt="Correa retráctil">
             <span class="etiqueta-descuento nuevo">NUEVO</span>
           </div>
           <div class="promo-info">
-            <h3>¡AJUARES NAVIDEÑOS! 🎄❤️ </h3>
-            <p class="promo-precio">S/ 14.00</p>
-            <p>Hermosos modelitos para esta Navidad. 🎅🏻👶🏻</p>
+            <h3>MOCHILA ANTICAIDA + CASCO ANTIGOLPES</h3>
+            <p class="promo-precio">S/ 45.00</p>
+            <p>Hermosos modelitos</p>
             <button class="btn-agregar" onclick="event.stopPropagation(); agregarAlCarrito(this)">
               <i class="fas fa-cart-plus"></i> Agregar
             </button>
           </div>
-        </div>
+        </div>   
 
-        
-
+    
 
       </div> <!-- Cierre de galeria-promos -->
 
